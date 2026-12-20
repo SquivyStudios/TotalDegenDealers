@@ -2795,6 +2795,26 @@ article.quote{width:min(96vw,48em)}
  #discoveryBar b{margin-left:0}
  #discoveryBar i{height:.9em;width:.7em}
 }
+
+button.feedbackKey{display:inline-flex;align-items:center;justify-content:center;gap:.4em;color:var(--teal);border:1px solid #559887;background:#151824;border-radius:8px;padding:.5em;min-width:32px;min-height:32px}
+.utility .feedbackKey{border-radius:8px;color:var(--teal);font-size:.86em;padding:.6em .9em}
+#feedback{color:var(--paper);width:min(460px,96vw);max-height:94dvh;border:1px solid #bc8257;border-top:4px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#38182d,#130d20 65%);padding:0;box-shadow:0 22px 80px #0009;text-align:left;font:15px/1.4 DMSans,sans-serif}
+#feedback::backdrop{background:#09040ed9}
+#feedback form,#feedback label{display:grid;gap:5px}
+#feedback form{gap:12px;padding:clamp(14px,4vw,24px)}
+#feedback strong,#feedback output{color:var(--teal);font:12px/1.4 monospace}
+#feedback h2{font:700 34px/1 BarlowCondensed,sans-serif;color:var(--gold);margin:0}
+#feedback p,#feedback label{margin:0;font-size:14px}
+#feedback p{color:#e1c4ba;font-size:13px}
+#feedback .fbLine{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#feedback label.fbLine{justify-content:start;font-size:13px}
+#feedback input:not([type=checkbox]),#feedback textarea,#feedback select{width:100%;min-width:0;background:#110c1a;color:white;font:16px/1.4 DMSans,sans-serif;padding:9px;border:1px solid #966172;border-radius:6px;resize:vertical}
+#feedback input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
+#feedback button{font-size:14px;padding:10px 8px;min-height:40px}
+#feedback .fbLine button{flex:auto}
+#feedback .fbLine:first-child button{flex:none;width:36px;padding:0;font-size:24px}
+#feedback :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#feedback output:empty{display:none}
 #startup{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 15%,#621834,#210d23 60%,#0f0711);font-family:DMSans,sans-serif}
 #startup small{color:#f6c673;letter-spacing:.16em}
 #startup h2{font:700 clamp(28px,6vw,72px)/1 BarlowCondensed,sans-serif;color:#fff2d5;margin:.25em auto}
@@ -2803,7 +2823,7 @@ article.quote{width:min(96vw,48em)}
 #retry[hidden]{display:none}
 </style></head>
 <body><div id="startup" role="status" aria-live="polite"><section>
-<small>SQUIVY STUDIOS &nbsp; / &nbsp; PLAYTEST 9.0</small><h2>Total Degen Dealers</h2>
+<small>SQUIVY STUDIOS &nbsp; / &nbsp; PLAYTEST 9.1.0</small><h2>Total Degen Dealers</h2>
 <progress max="100" value="0" aria-label="Loading game artwork"></progress>
 <div id="loadNote">Opening the casino…</div>
 <button id="retry" class="gold" hidden>Reload game</button>
@@ -5046,7 +5066,7 @@ function panel(id, title, kicker, body, buttons = '', lock = false) {
   $('cover').inert = true;
   $('box').className = id;
   $('box').innerHTML =
-    `<header><section><small>${kicker}</small><h2>${title}</h2></section><aside>${active ? reportButton()+ic('chip')+money(s.chips) : ''} ${lock ? '' : button('×', leave, 'close')}</aside></header><div class="body">${body}</div><footer>${buttons || button('Back', leave, 'gold')}</footer>`;
+    `<header><section><small>${kicker}</small><h2>${title}</h2></section><aside>${feedbackButton(true)}${active ? reportButton()+ic('chip')+money(s.chips) : ''} ${lock ? '' : button('×', leave, 'close')}</aside></header><div class="body">${body}</div><footer>${buttons || button('Back', leave, 'gold')}</footer>`;
   if(active&&hasProperty()&&tableScreens.includes(id)){
     $('box').querySelector('header').insertAdjacentHTML('afterend','<div id="floorTicker"></div>');
     updateTicker();
@@ -5103,8 +5123,8 @@ function title(){
         ${button('<span aria-hidden="true">◆</span>'+(s?'Continue':'New game')+'<span aria-hidden="true">◆</span>',s?enter:freshGame,'gold start')}
         <div class="secondary">${s?button(ic('play')+'New game',freshGame):''}${button(ic('book')+'How to play',guide)}${button(ic('gear')+'Settings',settings)}</div>
       </div>
-      <div class="imprint">SQUIVY STUDIOS &nbsp; <b>✦</b> &nbsp; V9.0 · PLAYTEST</div>
-      <div class="utility">${utils()}</div>
+      <div class="imprint">SQUIVY STUDIOS &nbsp; <b>✦</b> &nbsp; V9.1.0 · PLAYTEST</div>
+      <div class="utility">${feedbackButton()}${utils()}</div>
     </div>`;
   labelTools();
   prune();
@@ -5188,7 +5208,7 @@ function hud(){
   $('top').innerHTML=`
    <div class="ace">${portrait(0)}<section><b>Ace Vega</b><small>${rankNames[rank()]} · ${s.xp} rep</small><div class="meter"><i style="width:${rank()===5?100:s.xp%12*100/12}%"></i></div></section></div>
    ${button(ic('flag')+'<section><small>'+(s.ending?'Empire':('Lead '+Math.min(7,s.chapter+1)+'/7'))+' &nbsp; / &nbsp; '+hint+'</small><b>'+objective()+'</b></section>'+ic('right'),follow,'mission')}
-   <div class="cashbox">${reportButton()}<b class="wallet">${ic('chip')}<span id="floorWallet">${money(s.chips)}</span></b>${button(ic('pause'),settings,'pauseKey')}</div>`;
+   <div class="cashbox">${feedbackButton(true)}${reportButton()}<b class="wallet">${ic('chip')}<span id="floorWallet">${money(s.chips)}</span></b>${button(ic('pause'),settings,'pauseKey')}</div>`;
   const dock=(icon,top,bottom,fn,cls='')=>button(ic(icon)+'<section><b>'+top+'</b><small>'+bottom+'</small></section>',fn,'dock '+cls);
   $('bar').innerHTML=
     dock('lift','Elevator',rooms[s.room],lift)+
@@ -8637,12 +8657,94 @@ function comicCut({word,place,detail,who,tag,kind},done){
 }
 ;
 
+const feedback = (() => {
+  const d=document.createElement('dialog');
+  d.id='feedback'; d.setAttribute('aria-labelledby','fbHead');
+  d.innerHTML=`<form>
+    <div class="fbLine"><strong>SQUIVY STUDIOS &nbsp; / &nbsp; 9.1.0</strong><button type="button" aria-label="Close feedback">×</button></div>
+    <h2 id="fbHead">Send feedback</h2>
+    <label>Category<select name="kind"><option>Bug</option><option>Fix</option><option>New item</option><option>Feature idea</option></select></label>
+    <label>Summary<input name="summary" required maxlength="90" placeholder="Give your report a short title"></label>
+    <label><span id="fbPrompt"></span><textarea required name="details" maxlength="1200" rows="4"></textarea></label>
+    <label class="fbLine"><input name="context" type="checkbox" checked><span id="fbInfo"></span></label>
+    <p>GitHub issues are public. Leave out personal details, saves and room codes. Review and submit on GitHub to finish.</p>
+    <button class="gold" type="submit">Review on GitHub ↗</button>
+    <div class="fbLine"><button type="button">Copy report</button><button type="button">Download .txt</button><button type="button">Clear</button></div>
+    <output role="status"></output>
+  </form>`;
+  document.body.append(d);
+  const f=d.querySelector('form'), {kind,summary,details,context}=f.elements;
+  const [closeBtn,send,copy,download,clear]=f.querySelectorAll('button');
+  const status=t=>{f.querySelector('output').textContent=t};
+  const prompts=[
+    ['What went wrong?','Steps to reproduce, what you expected and what happened instead.'],
+    ['What needs correcting?','Where is the problem and what should change?'],
+    ['What should we add?','Describe the item, where to find it and what it should do.'],
+    ['How would it work?','Describe the idea and how it would improve the game.']
+  ];
+  function promptText(){
+    const [question,hint]=prompts[kind.selectedIndex];
+    $('fbPrompt').textContent=question;details.placeholder=hint;
+  }
+  let info='';
+  function fields(){
+    return {title:'['+kind.value+'] '+summary.value.trim(),
+      body:prompts[kind.selectedIndex][0]+'\n\n'+details.value.trim()+'\n\n---\nTotal Degen Dealers 9.1.0'+(context.checked?' · '+info:'')};
+  }
+  function plain(){const r=fields();return r.title+'\n\n'+r.body}
+  function valid(){
+    for(const el of [summary,details])el.setCustomValidity(el.value.trim()?'':'Please add a few words.');
+    return f.reportValidity()
+  }
+  f.oninput=e=>{e.target.setCustomValidity('');status('')};
+  kind.onchange=promptText;
+  closeBtn.onclick=()=>d.close();
+  clear.onclick=()=>{f.reset();promptText();status('Draft cleared.');summary.focus()};
+  copy.onclick=async()=>{
+    if(!valid())return;
+    try{await navigator.clipboard.writeText(plain());status('Copied. Send it to the playtest organizer.')}
+    catch{status('Clipboard unavailable. Download the report instead.')}
+  };
+  function saveText(){
+    const a=document.createElement('a');
+    a.download='TDD-9.1.0-feedback.txt';
+    a.href=URL.createObjectURL(new Blob([plain()],{type:'text/plain;charset=utf-8'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    status('Report saved locally. Send the file to the playtest organizer.');
+  }
+  download.onclick=()=>{if(valid())saveText()};
+  f.onsubmit=e=>{
+    e.preventDefault();if(!valid())return;
+    const url=new URL('https://github.com/SquivyStudios/TotalDegenDealers/issues/new');
+    url.search=new URLSearchParams(fields());
+    if(url.href.length>7500){status('Report too long for a link. Copy or download it instead.');return}
+    window.open(url.href,'_blank','noopener,noreferrer');
+    status('Finish on GitHub. If no tab opened, copy or download your report.');
+  };
+  d.addEventListener('keydown',e=>e.stopPropagation());
+  function open(){
+    if(d.open)return;
+    if(active)halt();
+    const browser=navigator.userAgent.match(/Edg|Firefox|FxiOS|CriOS|Chrome|Safari/)?.[0]||'Browser';
+    info=[screen|| (active?'Floor':'Title'),active&&s?'Day '+s.day+' · '+rooms[s.room]:'',browser,innerWidth+'×'+innerHeight].filter(Boolean).join(' · ');
+    $('fbInfo').textContent='Include '+info;
+    status('');promptText();d.showModal();summary.focus({preventScroll:true});
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.key==='F8'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();d.open?d.close():open()}
+  },true);
+  return open;
+})();
+function feedbackButton(compact=false){
+  return button('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>'+(compact?'':'Feedback'),feedback,'feedbackKey').replace('<button ','<button aria-label="Feedback" title="Feedback (F8)" ');
+}
+
 function settings() {
   panel(
     'settings',
     active ? 'Intermission' : 'Settings',
-    'SQUIVY STUDIOS   /   9.0',
-    `<div class="options">${['master', 'music', 'effects'].map((k) => `<label>${k}<input data-pref="${k}" type="range" min="0" max="100" value="${opts[k]}"></label>`).join('')}${[
+    'SQUIVY STUDIOS   /   9.1.0',
+    `<div style="margin-bottom:10px">${feedbackButton()}</div><div class="options">${['master', 'music', 'effects'].map((k) => `<label>${k}<input data-pref="${k}" type="range" min="0" max="100" value="${opts[k]}"></label>`).join('')}${[
       ['quiet', 'Mute audio'],
       ['intros', 'Comic intros'],
       ['lettering', 'Animated dialogue'],
