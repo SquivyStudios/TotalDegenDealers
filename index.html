@@ -2815,6 +2815,104 @@ button.feedbackKey{display:inline-flex;align-items:center;justify-content:center
 #feedback .fbLine:first-child button{flex:none;width:36px;padding:0;font-size:24px}
 #feedback :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 #feedback output:empty{display:none}
+
+#stage:not(.planning){display:block;position:relative;width:min(100vw,177.777dvh);height:auto;max-width:none;overflow:visible}
+#stage:not(.planning)>:is(#top,#bar,#directory),#stage.planning #wrist,#floorTicker{display:none!important}
+#stage:not(.planning) #scene{width:100%;height:auto;aspect-ratio:16/9}
+#wrist{font:14px/1.15 'DM Sans',Arial,sans-serif;color:#eee8d8;--lcd:#bfc6a7;--ink:#192920}
+#wrist.lit{--lcd:#83ffda;--ink:#052d2d}
+#dialKey{position:absolute;top:1.9%;left:1.5%;z-index:2;display:grid;gap:3px;justify-items:center;background:linear-gradient(160deg,#39434b,#0d1118 60%);border:2px solid #aba89d;box-shadow:0 4px 0 #080b11,0 6px 12px #0009,inset 0 1px 1px #fff6;border-radius:13px;padding:5px 9px 7px;color:#ffd581;transform:rotate(-4deg)}
+#dialKey small{font:700 9px monospace;letter-spacing:1px}
+#dialKey time{font:bold 19px/1 monospace;color:var(--ink);background:var(--lcd);padding:3px 6px;border-radius:3px;box-shadow:inset 1px 2px 2px #1118}
+.alert #dialKey>i,.alert #wModes button:last-child:after{content:'';position:absolute;right:-2px;top:-2px;background:#ff6236;border-radius:50%;width:10px;height:10px;box-shadow:0 0 9px #ff7547}
+#chronos{display:none;position:fixed;inset:0;z-index:10;background:#0e0719ba;backdrop-filter:blur(5px);overflow:auto;padding:14px 0;align-items:safe center;justify-items:center}
+.raised #chronos{display:grid}
+.bracelet{width:min(398px,93vw);position:relative;padding:18px 0;isolation:isolate}
+.bracelet:before{content:'';position:absolute;inset:0 18%;background:repeating-linear-gradient(0deg,#0a0c10 0 3px,#40454b 4px,#22282e 6px,#151a21 13px);border-inline:8px double #12161b;z-index:-1;border-radius:10px}
+.bezel{position:relative;border-radius:38px;border:3px solid #34383d;background:linear-gradient(143deg,#525760,#22262d 25%,#12171e 69%,#373d43);padding:15px 17px 12px;box-shadow:inset 0 2px 1px #dadfe499,inset 0 0 0 6px #13171d,inset 0 0 0 7px #646971,0 6px 0 #07090e,0 15px 20px #08061297}
+.bezel:before,.bezel:after{content:'';position:absolute;top:24%;width:8px;height:35px;background:linear-gradient(#9f9f94,#282d30 16%,#606569 82%,#202226);border-radius:4px;z-index:-1;box-shadow:0 128px #a85235}
+.bezel:before{left:-8px}.bezel:after{right:-8px}
+.signature,.indicators,.reading,.micro,#wModes{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.signature{padding:0 6px 7px 9px;font:bold 11px monospace;color:#ffc282;letter-spacing:.08em}
+.signature b{font:italic 900 18px Arial;letter-spacing:.07em;color:#f3f0da}
+#wrist button{touch-action:manipulation}
+#wrist button:focus-visible{outline:3px solid #80efef;outline-offset:2px}
+#wClose,.micro button{background:none;border:none;box-shadow:none;color:#ffad7a;padding:4px 6px;font:bold 11px monospace;min-height:28px}
+#wClose{font-size:22px;line-height:1;padding:2px 7px}
+.glass{border-radius:13px;background:linear-gradient(160deg,#fff3 0 36%,transparent 36%),repeating-linear-gradient(#0000 0 2px,#27392c0b 2px 3px),var(--lcd);color:var(--ink);font:bold 12px monospace;box-shadow:0 0 0 3px #070b10,0 0 0 4px #b69a65,inset 2px 4px 9px #10190880;padding:10px 12px;margin:3px 4px;text-transform:uppercase}
+.lit .glass{box-shadow:0 0 14px #51ffc088,inset 2px 3px 8px #063e34b3}
+.indicators{border-bottom:1px solid #19292070;padding-bottom:4px;white-space:nowrap}
+#whereNow{overflow:hidden;text-overflow:ellipsis}
+.reading{padding:4px 0;flex-wrap:wrap}
+.reading time{font:bold clamp(28px,8.3vw,39px)/1 monospace;letter-spacing:-.07em}
+#watchCash{font:bold clamp(15px,4.5vw,21px) monospace;letter-spacing:-.06em}
+#watchStats{font-size:11px;letter-spacing:-.03em}
+.micro{margin:5px 0 3px;color:#c6c4b9;font:bold 10px monospace;letter-spacing:.19em}
+#wModes{margin-bottom:9px}
+#wModes button,#wKeys button{position:relative;color:#fff6e5;background:linear-gradient(#434a54,#292f37);border:1px solid #59616a;border-bottom-color:#15191f;border-radius:7px;box-shadow:0 3px 0 #06090d,inset 0 1px #fff2;min-width:0;text-transform:none;letter-spacing:0;line-height:1.1}
+#wModes button{flex:1;font:700 12px monospace;padding:9px 1px;text-transform:uppercase}
+#wModes button.chosen{background:#efa56f;color:#27160c;border-color:#ffcf99}
+#wKeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:4px}
+#wKeys button{display:flex;align-items:center;justify-content:start;text-align:left;gap:9px;font:700 15px/1.1 Arial;padding:8px 10px;min-height:45px;overflow-wrap:anywhere}
+#wKeys button .ico{width:20px;height:20px;flex:none;color:#9bdddf}
+#wKeys button small{display:block;font:11px monospace;margin-top:3px;color:#cfdae0}
+#wKeys .wide{grid-column:1/-1}
+#wKeys .lead{background:linear-gradient(#304649,#1c3035);border-color:#537374;color:#a9ffec}
+#wKeys button:hover,#wModes button:hover{filter:brightness(1.22)}
+#wKeys button:active,#wModes button:active{transform:translateY(2px)}
+.income{font:12px monospace;text-align:center;color:#ffc997}.income span{display:block;color:#ddd}
+.engrave{text-align:center;margin:9px 0 2px;font:9px monospace;color:#acb0b6}
+@media(max-aspect-ratio:1/1){
+ #stage:not(.planning){height:100dvh;overflow-y:auto;background:radial-gradient(ellipse at 50% 70%,#49233a,#110b1c)}
+ #dialKey,#wClose{display:none}
+ #chronos{position:relative;display:grid;background:none;backdrop-filter:none;overflow:visible;min-height:calc(100dvh - 56.25vw);padding:8px 0 16px}
+ .signature{padding:5px 8px 9px}
+}
+@media(max-height:570px) and (min-aspect-ratio:1/1){
+ .bracelet{width:min(670px,94vw);padding:0}
+ .bezel{display:grid;grid-template-columns:42% 1fr;gap:6px 14px}
+ .signature,.glass,.micro,.engrave{grid-column:1}
+ .signature{font-size:9px}.signature b{font-size:14px}
+ .reading time{font-size:26px}
+ #wModes{grid-column:2;grid-row:1;margin:0}
+ #wKeys{grid-column:2;grid-row:2/6;align-self:start}
+ #wKeys button{min-height:36px;font-size:13px;padding:5px}
+ #chronos{padding:6px 0}
+}
+#wrist time{display:inline-flex;align-items:center;gap:.1em}
+#wrist time b{position:relative;width:.56em;height:1em}
+#wrist time em{position:absolute;background:currentColor;display:block}
+#wrist time em:nth-child(3n+1){width:88%;height:11%;left:6%;clip-path:polygon(0 50%,12% 0,88% 0,100% 50%,88% 100%,12% 100%)}
+#wrist time em:nth-child(1){top:0}
+#wrist time em:nth-child(4){bottom:0}
+#wrist time em:nth-child(7){top:44.5%}
+#wrist time em:not(:nth-child(3n+1)){width:18%;height:45%;clip-path:polygon(50% 0,100% 13%,100% 87%,50% 100%,0 87%,0 13%)}
+#wrist time em:nth-child(2),#wrist time em:nth-child(6){top:3%}
+#wrist time em:nth-child(3),#wrist time em:nth-child(5){bottom:3%}
+#wrist time em:nth-child(2),#wrist time em:nth-child(3){right:0}
+#wrist time em:nth-child(5),#wrist time em:nth-child(6){left:0}
+#wrist time i{position:static;display:block;background:currentColor;width:.1em;height:.1em;box-shadow:0 .37em currentColor;transform:translateY(-.185em);border-radius:0}
+#wrist .reading time{font-size:clamp(24px,7vw,33px);transform:skew(-5deg)}
+#wrist #dialKey time{font-size:15px;padding:4px 6px}
+#wrist .reading time b:nth-last-child(-n+2){font-size:.72em;align-self:flex-end}
+#wrist .reading{padding:7px 0}
+#stage.managed .doorStatus{left:auto;right:19%}
+#box>header,#box>footer{background:none;border:none;box-shadow:none}
+#box>header{padding-bottom:.35em}
+#box>footer{padding-top:.4em}
+#stage.planning #top,#stage.planning #bar{background:transparent;border:0;box-shadow:none}
+#stage.planning #bar{justify-content:center;gap:.5em}
+#stage.planning #top .ace{display:none}
+#stage.planning #top .mission{flex:auto}
+@media(max-height:570px) and (min-aspect-ratio:1/1){#wrist .reading time{font-size:24px}}
+#wrist time,#wrist time b,#wrist time em,#wrist time i{color:var(--ink)}
+#wrist time em{background:var(--ink)}
+#stage.managed .doorStatus{left:calc(2% + 90px);right:auto}
+#wrist #wModes button:focus:not(:focus-visible){outline:0}
+@media(prefers-reduced-motion:no-preference){
+ .raised .bracelet{animation:liftwrist .19s ease-out}
+ @keyframes liftwrist{from{transform:translateY(35px) rotate(-7deg) scale(.94);opacity:.25}}
+}
 #startup{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 15%,#621834,#210d23 60%,#0f0711);font-family:DMSans,sans-serif}
 #startup small{color:#f6c673;letter-spacing:.16em}
 #startup h2{font:700 clamp(28px,6vw,72px)/1 BarlowCondensed,sans-serif;color:#fff2d5;margin:.25em auto}
@@ -2823,7 +2921,7 @@ button.feedbackKey{display:inline-flex;align-items:center;justify-content:center
 #retry[hidden]{display:none}
 </style></head>
 <body><div id="startup" role="status" aria-live="polite"><section>
-<small>SQUIVY STUDIOS &nbsp; / &nbsp; PLAYTEST 9.1.0</small><h2>Total Degen Dealers</h2>
+<small>SQUIVY STUDIOS &nbsp; / &nbsp; PLAYTEST 9.2.0</small><h2>Total Degen Dealers</h2>
 <progress max="100" value="0" aria-label="Loading game artwork"></progress>
 <div id="loadNote">Opening the casino…</div>
 <button id="retry" class="gold" hidden>Reload game</button>
@@ -4257,7 +4355,7 @@ function frame(t) {
   advanceOperations(t);
   if (!active || (screen && screen!=='intro') || t-prev<16) return;
   const dt=Math.min((t-prev)/1000,.075);
-  if(!screen&&!plan&&!booksOpen())move(dt,t);
+  if(!screen&&!plan&&!watchOpen&&!booksOpen())move(dt,t);
   prev = t;
   if (!images[bg[s.room]].naturalWidth) return;
   const c = ctx,
@@ -5056,6 +5154,7 @@ function portrait(n) {
   return `<div data-actor="${n}" class="portrait" style="background-position:${((n % 4) * 100) / 3}% ${(Math.floor(n / 4) * 100) / 3}%"></div>`;
 }
 function panel(id, title, kicker, body, buttons = '', lock = false) {
+  watchHide();
   halt();
   rev++;
   const previous=screen;
@@ -5123,7 +5222,7 @@ function title(){
         ${button('<span aria-hidden="true">◆</span>'+(s?'Continue':'New game')+'<span aria-hidden="true">◆</span>',s?enter:freshGame,'gold start')}
         <div class="secondary">${s?button(ic('play')+'New game',freshGame):''}${button(ic('book')+'How to play',guide)}${button(ic('gear')+'Settings',settings)}</div>
       </div>
-      <div class="imprint">SQUIVY STUDIOS &nbsp; <b>✦</b> &nbsp; V9.1.0 · PLAYTEST</div>
+      <div class="imprint">SQUIVY STUDIOS &nbsp; <b>✦</b> &nbsp; V9.2.0 · PLAYTEST</div>
       <div class="utility">${feedbackButton()}${utils()}</div>
     </div>`;
   labelTools();
@@ -5141,7 +5240,7 @@ function guide(){
     <p><b>Card index.</b> Press K on the floor or open Binder, then Card index. Find 432 hidden designs across 12 sets. Card backs hide unknowns. Gray cards have crossed your path. Color means you’ve owned a copy, even if you sold it. Only ownership counts toward set bonuses. Claim your free First look pack at the counter. Foils and grades share the original design number.</p>
     <p><b>Clash Arena.</b> Open your binder and select Card Clash to build a six-card deck. Beat 12 dealers for foil cards. The daytime trade desk pays for new prints at 60%, 80% or full value.</p>
     <p><b>After dark.</b> Ride the elevator to Neon Alley or the Royal Club. Ghost chips bend the reels but draw the pit boss’s attention. Heat drops at dawn.</p>
-    <p><b>Run your properties.</b> Enter your property through the elevator after winning both titles. Walk with arrows or tap the carpet. V opens Layout, H hires staff, P sets prices and F opens the register. Hire at least one employee per open business to keep it running while you play elsewhere. Press I for live profits, inventory and restocking, even at the tables.</p><p><b>Own the Strip.</b> Press C for Double Crown. Beat a casino pro and a TCG champion at every stop. Two titles win a property. Take all eight and collect the 18 founding Mythics. Play Rivals against other dealers at your level.</p><div class="keys">M · Empire &nbsp; L · Elevator &nbsp; T · Clash &nbsp; WASD / arrows · Walk &nbsp; E · Interact &nbsp; B · Binder &nbsp; J · Case &nbsp; G · Follow lead &nbsp; Esc · Close</div>`,
+    <p><b>Run your properties.</b> Enter your property through the elevator after winning both titles. Walk with arrows or tap the carpet. V opens Layout, H hires staff, P sets prices and F opens the register. Hire at least one employee per open business to keep it running while you play elsewhere. Press I for live profits, inventory and restocking, even at the tables.</p><p><b>Own the Strip.</b> Press C for Double Crown. Beat a casino pro and a TCG champion at every stop. Two titles win a property. Take all eight and collect the 18 founding Mythics. Play Rivals against other dealers at your level.</p><div class="keys">M · Empire &nbsp; L · Elevator &nbsp; T · Clash &nbsp; Q opens the watch · WASD / arrows · Walk &nbsp; E · Interact &nbsp; B · Binder &nbsp; J · Case &nbsp; G · Follow lead &nbsp; Esc · Close</div>`,
     button('Back',leave,'gold'));
 }
 function confirmAction(title, msg, fn) {
@@ -5203,24 +5302,7 @@ function follow(){
       ' Any open negotiation ends. You’ll head to '+rooms[r]+'.',go);
   else go();
 }
-function hud(){
-  const hint=!s.deals?'My booth':leadSpot();
-  $('top').innerHTML=`
-   <div class="ace">${portrait(0)}<section><b>Ace Vega</b><small>${rankNames[rank()]} · ${s.xp} rep</small><div class="meter"><i style="width:${rank()===5?100:s.xp%12*100/12}%"></i></div></section></div>
-   ${button(ic('flag')+'<section><small>'+(s.ending?'Empire':('Lead '+Math.min(7,s.chapter+1)+'/7'))+' &nbsp; / &nbsp; '+hint+'</small><b>'+objective()+'</b></section>'+ic('right'),follow,'mission')}
-   <div class="cashbox">${feedbackButton(true)}${reportButton()}<b class="wallet">${ic('chip')}<span id="floorWallet">${money(s.chips)}</span></b>${button(ic('pause'),settings,'pauseKey')}</div>`;
-  const dock=(icon,top,bottom,fn,cls='')=>button(ic(icon)+'<section><b>'+top+'</b><small>'+bottom+'</small></section>',fn,'dock '+cls);
-  $('bar').innerHTML=
-    dock('lift','Elevator',rooms[s.room],lift)+
-    dock(s.night?'moon':'sun',s.night?'To dawn':'To night','Day '+s.day+(s.night?' · Night':' · AM'),changeShift)+
-    dock('binder','Binder',s.seen.length+' / '+cardCount,()=>binder(false))+
-    dock('case','Case file',s.chapter+' / 7 clues',journal)+
-    dock('star','Empire',completeEmpire()?'Champion':gate()+' / 8 deeds',empire,'empireKey')+
-    dock('talk','Interact','Nearby  [E]',nearest,'gold nearby');
-  $('directory').innerHTML='<div class="floorTitle"><b>'+rooms[s.room]+'</b><small>Tap to visit</small></div><div class="places">'+points.map((p,i)=>button(p.n>=0?portrait(p.n)+p.label:ic(p.icon)+p.label,()=>approach(i),'place '+(p.main?'next':''))).join('')+'</div>';
-  labelTools();
-  prune();
-}
+function hud(){watchMount()}
 function changeShift(){
   if(s.night || s.visitor)confirmAction(s.night?'Open for business?':'Wait for night?',s.night?
     'Your lease costs up to 8 cr at dawn. The market and daily orders change. Any open negotiation ends.':'Your current visitor will leave when the shift changes.',advance);
@@ -6928,15 +7010,7 @@ function venueLayout(place){
 }
 function venueHUD(){
   const v=business(),i=ownerType(),crew=v.team.filter(Boolean).length;
-  const dock=(icon,label,detail,fn,clazz='')=>button(ic(icon)+'<section><b>'+label+'</b><small>'+detail+'</small></section>',fn,'dock '+clazz);
-  $('top').innerHTML=`<div class="ace">${portrait(0)}<section><b>${currentBrand()}</b><small id="headCount"></small></section></div>
-  ${button('<section><small>Floor activity · Day '+s.day+'</small><b id="lastActivity"></b></section>'+ic('right'),floorTill,'mission activity')}
-  <div class="cashbox">${reportButton()}<b class="wallet">${ic('chip')}<span id="myCash"></span></b>${button(ic('pause'),settings,'pauseKey')}</div>`;
-  $('bar').innerHTML=dock('lift','Elevator','8 floors',lift)+dock('booth','Layout','Build  [V]',beginPlan)+
-    dock('talk','Staff',crew+' hired',staffDesk)+dock('case','Prices',i?'Machines':'Stock',priceDesk)+
-    dock('chip','Till','<span id="tillCash"></span>',floorTill,'gold')+
-    dock('star','Empire','Manage',empire);
-  $('directory').innerHTML='<div class="floorTitle"><b>'+currentBrand()+'</b>'+button('Speed · '+runningFloor.rate+'×',runFaster)+'</div><div class="places">'+points.slice(1).map((p,j)=>button(spriteIcon(v.tiles[p.slot].k)+p.label,()=>approach(j+1),'place')).join('')+'</div>';
+  watchMount();
   $('marks').innerHTML=button(ic('lift')+'Elevator',()=>approach(0),'tag propertyDoor')+
     button(v.open?'Open':'Closed',toggleDoors,'tag doorStatus '+(v.open?'isOpen':''))+
     button('Speed · '+runningFloor.rate+'×',runFaster,'tag floorSpeed');
@@ -6993,6 +7067,7 @@ function beginPlan(j=-1){
   resumePlan();
 }
 function resumePlan(){
+  watchHide();$('stage').classList.add('planning');
   halt();screen='';locked=false;rev++;$('box').innerHTML='';$('veil').hidden=true;
   $('stage').inert=false;
   const p=plan,sel=p.chosen,add=p.item;
@@ -7572,7 +7647,7 @@ function settleShift(r,sound){
     save();
     if(!screen&&!plan&&s.room<6){
       // The owner's first sale changes the objective even if they're on another floor.
-      if(!r.i&&s.deals===1)hud();
+      if(!r.i&&s.deals===1&&watchPage===0)watchRender(0);
       const stats=document.querySelector('#top .ace small'),meter=document.querySelector('#top .ace .meter i');
       if(stats)stats.textContent=rankNames[rank()]+' · '+s.xp+' rep';
       if(meter)meter.style.width=(rank()===5?100:s.xp%12*100/12)+'%';
@@ -8661,7 +8736,7 @@ const feedback = (() => {
   const d=document.createElement('dialog');
   d.id='feedback'; d.setAttribute('aria-labelledby','fbHead');
   d.innerHTML=`<form>
-    <div class="fbLine"><strong>SQUIVY STUDIOS &nbsp; / &nbsp; 9.1.0</strong><button type="button" aria-label="Close feedback">×</button></div>
+    <div class="fbLine"><strong>SQUIVY STUDIOS &nbsp; / &nbsp; 9.2.0</strong><button type="button" aria-label="Close feedback">×</button></div>
     <h2 id="fbHead">Send feedback</h2>
     <label>Category<select name="kind"><option>Bug</option><option>Fix</option><option>New item</option><option>Feature idea</option></select></label>
     <label>Summary<input name="summary" required maxlength="90" placeholder="Give your report a short title"></label>
@@ -8689,7 +8764,7 @@ const feedback = (() => {
   let info='';
   function fields(){
     return {title:'['+kind.value+'] '+summary.value.trim(),
-      body:prompts[kind.selectedIndex][0]+'\n\n'+details.value.trim()+'\n\n---\nTotal Degen Dealers 9.1.0'+(context.checked?' · '+info:'')};
+      body:prompts[kind.selectedIndex][0]+'\n\n'+details.value.trim()+'\n\n---\nTotal Degen Dealers 9.2.0'+(context.checked?' · '+info:'')};
   }
   function plain(){const r=fields();return r.title+'\n\n'+r.body}
   function valid(){
@@ -8707,7 +8782,7 @@ const feedback = (() => {
   };
   function saveText(){
     const a=document.createElement('a');
-    a.download='TDD-9.1.0-feedback.txt';
+    a.download='TDD-9.2.0-feedback.txt';
     a.href=URL.createObjectURL(new Blob([plain()],{type:'text/plain;charset=utf-8'}));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     status('Report saved locally. Send the file to the playtest organizer.');
@@ -8739,11 +8814,122 @@ function feedbackButton(compact=false){
   return button('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>'+(compact?'':'Feedback'),feedback,'feedbackKey').replace('<button ','<button aria-label="Feedback" title="Feedback (F8)" ');
 }
 
+// Meridian D-89. Local time is independent of the player's chosen shift.
+const wrist=document.createElement('section');
+wrist.id='wrist';
+wrist.setAttribute('aria-label','Meridian wristwatch');
+$('stage').append(wrist);
+const inlineWatch=matchMedia('(max-aspect-ratio:1/1)');
+let watchPage=0,lit=false,watchOpen=false;
+const watchNames=['Home','Cards','Places','Office'];
+function watchHide(){
+  watchOpen=false;
+  wrist.classList.remove('raised');
+  if($('dialKey'))$('dialKey').setAttribute('aria-expanded','false');
+}
+function watchMount(){
+  $('stage').classList.remove('planning');
+  for(const id of ['top','bar','directory'])$(id).replaceChildren();
+  watchHide();watchPage=0;
+  wrist.innerHTML=`<button id="dialKey" title="Watch · Q" aria-label="Open watch" aria-expanded="false"><small>WATCH · Q</small><time></time><i></i></button>
+  <div id="chronos"><div class="bracelet"><div class="bezel">
+  <div class="signature"><b>MERIDIAN</b><span>D-89 &nbsp; / &nbsp; QUARTZ</span><button aria-label="Close watch" id="wClose">×</button></div>
+  <div class="glass" title="Local clock · Game shifts change manually"><div class="indicators"><strong id="shiftLabel"></strong><span id="whereNow"></span></div>
+  <div class="reading"><time></time><span id="watchCash"></span></div>
+  <div id="watchStats"></div></div>
+  <div class="micro"><button id="lightKey" aria-pressed="${lit}">◉ LIGHT</button><span>DATA BANK</span><button id="modeKey">MODE ▸</button></div>
+  <div id="wModes"></div><div id="wKeys"></div>
+  <div class="engrave">S Q U I V Y &nbsp; • &nbsp; L A S &nbsp; V E G A S</div>
+  </div></div></div>`;
+  $('dialKey').onclick=()=>toggleWatch();
+  $('wClose').onclick=()=>toggleWatch();
+  $('chronos').onclick=e=>{if(e.target===$('chronos'))toggleWatch()};
+  $('lightKey').onclick=()=>{lit=!lit;wrist.classList.toggle('lit',lit);$('lightKey').setAttribute('aria-pressed',lit);beep()};
+  $('modeKey').onclick=()=>watchRender((watchPage+1)%4);
+  watchRender(0);
+}
+function toggleWatch(){
+  if(!active||screen||plan||booksOpen())return;
+  if(watchOpen){watchHide();$('dialKey').focus({preventScroll:true});return}
+  halt();watchRender(0);
+  if(inlineWatch.matches){wrist.scrollIntoView({block:'nearest'});$('modeKey').focus({preventScroll:true});return}
+  watchOpen=true;wrist.classList.add('raised');$('dialKey').setAttribute('aria-expanded','true');
+  $('wClose').focus({preventScroll:true});beep();
+}
+inlineWatch.addEventListener('change',watchHide);
+function watchKey(e){
+  if(!active||screen||plan||booksOpen()||e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.key.toLowerCase()==='q'||(watchOpen&&e.key==='Escape')){
+    e.preventDefault();if(!e.repeat)toggleWatch();return true
+  }
+  if(!watchOpen)return false;
+  if(e.key==='Tab'){
+    const keys=Array.from($('chronos').querySelectorAll('button:not(:disabled)'));
+    if(e.shiftKey&&document.activeElement===keys[0]){e.preventDefault();keys.at(-1).focus()}
+    else if(!e.shiftKey&&document.activeElement===keys.at(-1)){e.preventDefault();keys[0].focus()}
+    return true
+  }
+  if(e.key==='Enter'||e.key===' ')return true;
+  if(['b','k','x','j','g','m','c','r','t','l','e','v','h','p','f'].includes(e.key.toLowerCase())){watchHide();return false}
+  return true;
+}
+function lcdTime(el,clock){
+  if(el.getAttribute('aria-label')===clock)return;
+  el.setAttribute('aria-label',clock);
+  if(!el.children.length){
+    el.innerHTML=Array.from(clock,c=>c===':'?'<i></i>':'<b>'+('<em></em>'.repeat(7))+'</b>').join('');
+  }
+  const masks=[63,6,91,79,102,109,125,7,127,111];
+  Array.from(clock).forEach((c,i)=>{
+    const digit=el.children[i];
+    if(c===':'||digit.dataset.n===c)return;
+    digit.dataset.n=c;
+    Array.from(digit.children).forEach((seg,j)=>seg.style.opacity=masks[c]&(1<<j)?1:.065);
+  });
+}
+function watchTick(){
+  if(!active||!s||plan||!$('watchCash'))return;
+  const now=new Date(),clock=now.toTimeString().slice(0,8);
+  const put=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v};
+  lcdTime(wrist.querySelector('#dialKey time'),clock.slice(0,5));
+  lcdTime(wrist.querySelector('.reading time'),clock);
+  put($('shiftLabel'),'DAY '+s.day+(s.night?' • NIGHT':' • DAYTIME'));
+  put($('whereNow'),s.room>=6?currentBrand():rooms[s.room]);
+  put($('watchCash'),money(s.chips));
+  put($('watchStats'),rankNames[rank()]+' · '+s.xp+' REP  /  '+s.seen.length+' CARDS  /  '+s.chapter+' CLUES');
+  wrist.classList.toggle('alert',!!s.ops?.unread);
+}
+setInterval(watchTick,1000);
+function watchRender(mode){
+  watchPage=mode;watchTick();
+  const owner=s.room>=6;
+  const key=(ico,label,fn,sub='',cls='')=>button(ic(ico)+'<span>'+safe(label)+(sub?'<small>'+safe(sub)+'</small>':'')+'</span>',()=>{watchHide();fn()},cls);
+  $('wModes').innerHTML=watchNames.map((name,i)=>button(name,()=>watchRender(i),i===mode?'chosen':'')).join('');
+  const office=()=>key('star','Empire',empire,gate()+' / 8 deeds')+key('chip','Reports',()=>openReports(),s.ops?.unread?'New activity':'Live totals')+key('flag','Tour',tourBoard)+key('talk','Rivals',rivals);
+  let html='';
+  if(mode===0)html=key('flag',objective(),follow,(s.deals?leadSpot():'My booth')+' · G','wide lead')+
+    key('case','Case files',journal,s.chapter+' / 7 clues')+key('binder','Binder',()=>binder(false),s.seen.length+' / '+cardCount)+
+    key('lift','Elevator',lift)+key(s.night?'moon':'sun',s.night?'To dawn':'To night',changeShift)+
+    key('talk','Interact',nearest)+key('gear','Settings',settings);
+  if(mode===1)html=key('binder','Binder',()=>binder(false))+key('book','Card index',cardIndex)+key('chip','Market',marketDesk)+key('pack','Packs',packsUI)+key('star','Card Clash',league)+key('talk','Rivals',rivals)+key('flag','Double Crown',tourBoard,'','wide');
+  if(mode===2)html=key('lift','Elevator',lift)+key('talk','Interact',nearest)+points.map((p,i)=>key(p.main?'flag':'pin',p.label,()=>approach(i),'',p.main?'lead':'')).join('');
+  if(mode===3){
+    if(owner)html=key('booth','Layout',beginPlan)+key('talk','Staff',staffDesk)+key('case','Prices',priceDesk)+key('chip','Till',floorTill)+key('play','Speed ×'+runningFloor.rate,runFaster)+key('booth',business().open?'Close doors':'Open doors',toggleDoors);
+    html+=office()+key('talk','Feedback',feedback)+key('gear','Settings',settings)
+  }
+  $('wKeys').innerHTML=html;
+  if(owner){
+    $('wKeys').insertAdjacentHTML('beforeend','<div class="wide income"><b id="headCount"></b> · Till <b id="tillCash"></b><span id="lastActivity"></span><span hidden id="myCash"></span></div>');
+    reportFloor();
+  }
+  prune();
+}
+
 function settings() {
   panel(
     'settings',
     active ? 'Intermission' : 'Settings',
-    'SQUIVY STUDIOS   /   9.1.0',
+    'SQUIVY STUDIOS   /   9.2.0',
     `<div style="margin-bottom:10px">${feedbackButton()}</div><div class="options">${['master', 'music', 'effects'].map((k) => `<label>${k}<input data-pref="${k}" type="range" min="0" max="100" value="${opts[k]}"></label>`).join('')}${[
       ['quiet', 'Mute audio'],
       ['intros', 'Comic intros'],
@@ -8757,7 +8943,7 @@ function settings() {
       )
       .join(
         '',
-      )}</div><p>Tap the scene or press Space to skip. Tap speech to finish a line. Reduce motion skips both.</p><p>WASD / arrows to walk · E to interact · B for binder · K for card index · X for market · J for case · M for Empire · C for tournaments, I for live reports, T for Clash, L for elevator, R for Rivals · Esc to close or pause. Autosave uses this browser. Export before moving the game.</p>`,
+      )}</div><p>Tap the scene or press Space to skip. Tap speech to finish a line. Reduce motion skips both.</p><p>Q opens your watch · WASD / arrows to walk · E to interact · B for binder · K for card index · X for market · J for case · M for Empire · C for tournaments, I for live reports, T for Clash, L for elevator, R for Rivals · Esc to close or pause. Autosave uses this browser. Export before moving the game.</p>`,
     button(active ? 'Resume' : 'Back', leave, 'gold') +
       (s ? button('Export save', exportGame) : '') +
       button('Import save', () => $('importer').click()) + (document.fullscreenEnabled?button('Full screen',fullscreen):'') +
@@ -8784,6 +8970,7 @@ function settings() {
 addEventListener('keydown', (e) => {
   if(comicKey(e))return;
   if(booksKey(e))return;
+  if(watchKey(e))return;
   if(plan&&!screen){layoutKeys(e);return}
   if (e.key === 'Escape' && !e.repeat) {
     if (screen) {
